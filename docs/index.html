@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Look up how much Circle USDC a spender can use from an owner's address on Base Mainnet.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://mainnet.base.org; base-uri 'none'; form-action 'none'">
+  <title>Base USDC Allowance Check</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#lookup">Skip to lookup</a>
+  <header class="site-header wrap">
+    <span class="brand"><span class="mark" aria-hidden="true"></span> Quietstack Labs</span>
+    <a href="https://github.com/quietstack-labs/base-usdc-allowance-check">Source&nbsp;↗</a>
+  </header>
+  <main class="wrap" id="base-usdc-allowance-check">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="network">BASE MAINNET <span aria-hidden="true">/</span> CHAIN 8453</p>
+      <h1 id="page-title">Base USDC<br>Allowance Check</h1>
+      <p class="lede">See how much Circle USDC a spender is authorized to use from an owner’s address.</p>
+    </section>
+    <section class="workspace" aria-label="USDC allowance lookup">
+      <form id="lookup" class="lookup" novalidate>
+        <div class="field">
+          <label for="owner">Owner address</label>
+          <p id="owner-help">The account that holds the USDC.</p>
+          <input id="owner" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" autocapitalize="off" required aria-describedby="owner-help">
+        </div>
+        <div class="field">
+          <label for="spender">Spender address</label>
+          <p id="spender-help">The account or contract given permission to spend.</p>
+          <input id="spender" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" autocapitalize="off" required aria-describedby="spender-help">
+        </div>
+        <button id="check" type="submit" disabled>Check allowance <span aria-hidden="true">→</span></button>
+        <p class="hint">Read-only lookup. No wallet connection required.</p>
+        <noscript><p>Enable JavaScript to run the lookup.</p></noscript>
+      </form>
+      <section class="result" aria-labelledby="result-title">
+        <h2 id="result-title">Allowance</h2>
+        <div id="result" role="status" aria-live="polite" aria-atomic="true">
+          <p id="amount" class="amount">—</p>
+          <p id="outcome" class="outcome">Ready to check</p>
+          <p id="message" class="message">Enter the owner and spender addresses to look up their current allowance.</p>
+        </div>
+      </section>
+    </section>
+    <div class="notes">
+      <details>
+        <summary>Contract and data source</summary>
+        <p>Circle USDC on Base Mainnet</p>
+        <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>
+        <p>When you check an allowance, your browser sends both addresses and ordinary connection metadata to Base’s public RPC at <code>https://mainnet.base.org</code>. This page has no analytics or address storage.</p>
+        <p>Results reflect the RPC’s latest block and can change. An allowance is distinct from the owner’s balance and does not guarantee a transfer will succeed.</p>
+      </details>
+      <details>
+        <summary>Optional support</summary>
+        <p>Support address for Circle USDC on Base Mainnet.</p>
+        <code>0x9bf9be52795B16B15984Cb031bA26A8718a05737</code>
+        <p>The lookup is free. Any optional transfer is made separately using your own wallet and may require Base ETH for gas.</p>
+      </details>
+    </div>
+  </main>
+</body>
+</html>
