@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cipherhouse-hq.github.io/base-usdc-allowance-check/sitemap.xml

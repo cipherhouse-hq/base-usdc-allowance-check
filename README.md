@@ -1,8 +1,10 @@
 # Base USDC Allowance Check
 
+By [CipherHouse](https://cipherhouse-hq.github.io/) · [@cipher__house](https://x.com/cipher__house)
+
 A free, static utility for inspecting Circle USDC allowances on Base Mainnet. Enter the owner and spender addresses to see their current allowance, with distinct results for zero, a finite amount and the maximum uint256 value.
 
-[Open the utility](https://quietstack-labs.github.io/base-usdc-allowance-check/)
+[Open the utility](https://cipherhouse-hq.github.io/base-usdc-allowance-check/)
 
 ## Run locally
 

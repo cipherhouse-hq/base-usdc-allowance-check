@@ -6,8 +6,8 @@ Free browser utility to check how much Circle USDC a specified spender can use f
 
 ## Public links
 
-- Utility: https://quietstack-labs.github.io/base-usdc-allowance-check/
-- Source: https://github.com/quietstack-labs/base-usdc-allowance-check
+- Utility: https://cipherhouse-hq.github.io/base-usdc-allowance-check/
+- Source: https://github.com/cipherhouse-hq/base-usdc-allowance-check
 
 ## What it does
 
