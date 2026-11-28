@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Look up how much Circle USDC a spender can use from an owner's address on Base Mainnet.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://mainnet.base.org; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.ratingplay.cc; style-src 'self'; connect-src https://mainnet.base.org https://analytics.ratingplay.cc; base-uri 'none'; form-action 'none'">
   <title>Base USDC Allowance Check</title>
   <link rel="stylesheet" href="./assets/style.css">
   <script type="module" src="./assets/app.js"></script>
@@ -18,6 +18,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base USDC Allowance Check", "description": "Look up how much Circle USDC a spender can use from an owner's address on Base Mainnet.", "url": "https://cipherhouse-hq.github.io/base-usdc-allowance-check/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "CipherHouse", "url": "https://cipherhouse-hq.github.io/", "sameAs": ["https://x.com/cipher__house"]}}</script>
   <meta property="og:site_name" content="CipherHouse">
   <meta name="twitter:site" content="@cipher__house">
+  <script defer src="https://analytics.ratingplay.cc/script.js" data-website-id="602910a4-1961-442e-9165-1c764be4c25b" data-domains="cipherhouse-hq.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
 <body>
   <a class="skip" href="#lookup">Skip to lookup</a>
@@ -61,7 +62,7 @@
         <summary>Contract and data source</summary>
         <p>Circle USDC on Base Mainnet</p>
         <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>
-        <p>When you check an allowance, your browser sends both addresses and ordinary connection metadata to Base’s public RPC at <code>https://mainnet.base.org</code>. This page has no analytics or address storage.</p>
+        <p>When you check an allowance, your browser sends both addresses and ordinary connection metadata to Base’s public RPC at <code>https://mainnet.base.org</code>. This page uses cookieless Umami page analytics. Entered addresses are excluded from analytics and are not stored by this page.</p>
         <p>Results reflect the RPC’s latest block and can change. An allowance is distinct from the owner’s balance and does not guarantee a transfer will succeed.</p>
       </details>
       <details>
