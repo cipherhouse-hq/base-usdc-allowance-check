@@ -68,6 +68,17 @@
         <h2>Audit token contracts &amp; funding spreads before you sign</h2>
         <p>Pair allowance checks with local pre-trade rug/honeypot guards, live perp funding scanners, or a disclosed Binance fee-rebate account.</p>
       </div>
+      <details class="kit-preview" open data-umami-event="kit-preview">
+        <summary>Peek inside the Bot Guard Kits (4-file ZIP · instant download)</summary>
+        <div class="kit-preview-body">
+          <div class="kit-manifest">Includes: <code>tokenguard_cli.py</code> · <code>telegram_alert_bot.py</code> · <code>base_rpc_watchlist.json</code> · <code>20-point Pre-Trade Checklist PDF</code></div>
+          <pre class="kit-code"><code># Excerpt from tokenguard_cli.py (TokenGuard Bot Guard Kit)
+if allowance_uint256 &gt;= UNLIMITED_THRESHOLD and spender not in VERIFIED_ROUTERS:
+    alert("HIGH RISK: Unlimited USDC approval detected -&gt; revoke before swap")
+# Excerpt from scanner_pro.py (Crypto Alpha Pro Kit)
+python scanner_pro.py --min-spread 18 --chains base,arbitrum --webhook $TG_URL</code></pre>
+        </div>
+      </details>
       <div class="suite-actions">
         <a class="suite-btn suite-btn-primary" href="https://playmaster72.gumroad.com/l/tokenguard-scanner?offer_code=CYBER40" target="_blank" rel="noopener" data-umami-event="gumroad-click">TokenGuard Kit · $17.40 (-40%) ↗</a>
         <a class="suite-btn suite-btn-secondary" href="https://playmaster72.gumroad.com/l/crypto-alpha-scanner?offer_code=CYBER40" target="_blank" rel="noopener" data-umami-event="gumroad-click">Alpha Bot Kit · $11.40 (-40%) ↗</a>
