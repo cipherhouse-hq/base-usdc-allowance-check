@@ -1,7 +1,23 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import test from 'node:test';
 import {
-  allowanceCall, CHAIN_ID, describeAllowance, MAX_UINT256, normalizeAddress, readAllowance, RPC_URL, USDC,
+  allowanceCall,
+  assessAllowanceRisk,
+  buildAuditSnippets,
+  CHAIN_ID,
+  DEMO_CHECK,
+  describeAllowance,
+  FALLBACK_RPC_URLS,
+  identifySpender,
+  KNOWN_SPENDERS,
+  MAX_UINT256,
+  normalizeAddress,
+  readAllowance,
+  readAllowanceWithFallback,
+  RPC_URL,
+  USDC,
 } from '../docs/assets/rpc.js';
 
 const OWNER = '0x1234567890abcdef1234567890abcdef12345678';
@@ -138,13 +154,73 @@ test('classifies HTTP unavailability and network failure', async () => {
 
 test('aborts an outstanding request on timeout', async () => {
   const stalledFetch = async (_, { signal }) => {
-    await new Promise((resolve, reject) => {
-      const keepAlive = setTimeout(resolve, 1000);
+    await new Promise((resolvePromise, rejectPromise) => {
+      const keepAlive = setTimeout(resolvePromise, 1000);
       signal.addEventListener('abort', () => {
         clearTimeout(keepAlive);
-        reject(signal.reason);
+        rejectPromise(signal.reason);
       }, { once: true });
     });
   };
   await assert.rejects(readAllowance(OWNER, SPENDER, stalledFetch, 10), { code: 'timeout' });
+});
+
+test('readAllowanceWithFallback fails over to PublicNode on primary HTTP 429', async () => {
+  const rpc = mockRpc(
+    new Response(null, { status: 429 }),
+    reply(1, CHAIN_ID),
+    reply(2, word(42_000_000n)),
+  );
+  const res = await readAllowanceWithFallback(OWNER, SPENDER, rpc.fetch, 5_000);
+  assert.equal(res.value, 42_000_000n);
+  assert.equal(res.fallbackUsed, true);
+  assert.equal(res.rpcUrl, FALLBACK_RPC_URLS[1]);
+  assert.deepEqual(rpc.calls.map((c) => c.url), [
+    FALLBACK_RPC_URLS[0],
+    FALLBACK_RPC_URLS[1],
+    FALLBACK_RPC_URLS[1],
+  ]);
+});
+
+test('readAllowanceWithFallback does not fail over on wrong-chain error', async () => {
+  const rpc = mockRpc(reply(1, '0x1'));
+  await assert.rejects(readAllowanceWithFallback(OWNER, SPENDER, rpc.fetch), { code: 'wrong-chain' });
+  assert.equal(rpc.calls.length, 1);
+});
+
+test('identifySpender & assessAllowanceRisk classify all exposure levels accurately', () => {
+  const permit2 = identifySpender(DEMO_CHECK.spender);
+  assert.ok(permit2 && permit2.id === 'permit2');
+  assert.equal(identifySpender(SPENDER), null);
+  assert.ok(KNOWN_SPENDERS.length >= 5);
+
+  assert.equal(assessAllowanceRisk(0n, SPENDER).level, 'clean');
+  assert.equal(assessAllowanceRisk(500_000_000n, SPENDER).level, 'caution');
+  assert.equal(assessAllowanceRisk(MAX_UINT256, DEMO_CHECK.spender).level, 'elevated');
+  assert.equal(assessAllowanceRisk(MAX_UINT256, SPENDER).level, 'high');
+});
+
+test('buildAuditSnippets generates sanitized x402, revoke cast, and Python guard snippets', () => {
+  const snippets = buildAuditSnippets(OWNER.toUpperCase(), SPENDER.toUpperCase(), MAX_UINT256);
+  assert.match(snippets.x402Curl, new RegExp(`cipherhouse-x402-api\\.pages\\.dev/v1/tokenguard\\?chain=base&address=${SPENDER}`));
+  assert.match(snippets.revokeCast, new RegExp(`cast send ${USDC}`));
+  assert.match(snippets.revokeCast, new RegExp(`${SPENDER} 0`));
+  assert.match(snippets.guardPython, new RegExp(`OWNER = "${OWNER}"`));
+  assert.throws(() => buildAuditSnippets('bad', SPENDER), { code: 'owner' });
+});
+
+test('HTML & CSS enforce CipherHouse 4-portal funnel, CSP multi-RPC, contrast, and brand hygiene', () => {
+  const html = readFileSync(resolve('docs/index.html'), 'utf8');
+  const css = readFileSync(resolve('docs/assets/style.css'), 'utf8');
+
+  assert.match(html, /data-website-id="602910a4-1961-442e-9165-1c764be4c25b"/);
+  assert.match(html, /connect-src https:\/\/mainnet\.base\.org https:\/\/base-rpc\.publicnode\.com https:\/\/analytics\.ratingplay\.cc/);
+  assert.match(html, /playmaster72\.gumroad\.com\/l\/tokenguard-scanner\?offer_code=CYBER40/);
+  assert.match(html, /playmaster72\.gumroad\.com\/l\/crypto-alpha-scanner\?offer_code=CYBER40/);
+  assert.match(html, /https:\/\/cipherhouse-alerts\.pages\.dev\//);
+  assert.match(html, /https:\/\/cipherhouse-x402-api\.pages\.dev\//);
+  assert.match(html, /https:\/\/cipherhouse-sponsors\.pages\.dev\//);
+  assert.match(html, /https:\/\/www\.binance\.com\/register\?ref=VV7NYW90/);
+  assert.doesNotMatch(html, /quietstack|alborotv|alborotar/i);
+  assert.match(css, /\.suite-btn-primary\s*\{[^}]*color:\s*#ffffff/i);
 });

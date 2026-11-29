@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Look up how much Circle USDC a spender can use from an owner's address on Base Mainnet.">
+  <meta name="description" content="Look up how much Circle USDC a spender can use from an owner's address on Base Mainnet. Zero wallet connect, multi-RPC fallback, instant revoke and TokenGuard x402 commands.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.ratingplay.cc; style-src 'self'; connect-src https://mainnet.base.org https://analytics.ratingplay.cc; base-uri 'none'; form-action 'none'">
-  <title>Base USDC Allowance Check</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.ratingplay.cc; style-src 'self'; img-src 'self' data:; connect-src https://mainnet.base.org https://base-rpc.publicnode.com https://analytics.ratingplay.cc; base-uri 'none'; form-action 'none'">
+  <title>Base USDC Allowance Check — CipherHouse</title>
   <link rel="stylesheet" href="./assets/style.css">
   <script type="module" src="./assets/app.js"></script>
   <link rel="canonical" href="https://cipherhouse-hq.github.io/base-usdc-allowance-check/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Base USDC Allowance Check">
-  <meta property="og:description" content="Look up how much Circle USDC a spender can use from an owner's address on Base Mainnet.">
+  <meta property="og:title" content="Base USDC Allowance Check — CipherHouse">
+  <meta property="og:description" content="Look up how much Circle USDC a spender can use from an owner's address on Base Mainnet. Zero wallet connect, risk verdict &amp; instant revoke CLI.">
   <meta property="og:url" content="https://cipherhouse-hq.github.io/base-usdc-allowance-check/">
   <meta property="og:image" content="https://cipherhouse-hq.github.io/base-usdc-allowance-check/social.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,47 +28,132 @@
   <a class="skip" href="#lookup">Skip to lookup</a>
   <header class="site-header wrap">
     <a class="brand" href="https://cipherhouse-hq.github.io/"><span class="mark" aria-hidden="true"></span> CipherHouse</a>
-    <a href="https://github.com/cipherhouse-hq/base-usdc-allowance-check">Source&nbsp;↗</a>
+    <nav class="site-nav" aria-label="CipherHouse tools">
+      <a href="https://cipherhouse-hq.github.io/tokenguard-scanner/">TokenGuard</a>
+      <a href="https://cipherhouse-hq.github.io/crypto-alpha-scanner/">Funding Alpha</a>
+      <a href="https://cipherhouse-hq.github.io/crypto-yield-gas-hub/">Yield &amp; Gas</a>
+      <a href="https://cipherhouse-x402-api.pages.dev/" target="_blank" rel="noopener" data-umami-event="x402-click">x402 API&nbsp;↗</a>
+      <a href="https://github.com/cipherhouse-hq/base-usdc-allowance-check" target="_blank" rel="noopener">Source&nbsp;↗</a>
+    </nav>
   </header>
   <main class="wrap" id="base-usdc-allowance-check">
     <section class="intro" aria-labelledby="page-title">
-      <p class="network">BASE MAINNET <span aria-hidden="true">/</span> CHAIN 8453</p>
+      <p class="network">BASE MAINNET <span aria-hidden="true">/</span> CHAIN 8453 <span aria-hidden="true">/</span> MULTI-RPC VERIFIED</p>
       <h1 id="page-title">Base USDC<br>Allowance Check</h1>
-      <p class="lede">See how much Circle USDC a spender is authorized to use from an owner’s address.</p>
+      <p class="lede">See how much Circle USDC a spender is authorized to pull from an owner’s address — zero wallet connect, instant risk verdict, and ready-to-run revoke or x402 audit commands.</p>
     </section>
+
     <section class="workspace" aria-label="USDC allowance lookup">
       <form id="lookup" class="lookup" novalidate>
         <div class="field">
           <label for="owner">Owner address</label>
-          <p id="owner-help">The account that holds the USDC.</p>
+          <p id="owner-help">The wallet or contract that holds Circle USDC on Base.</p>
           <input id="owner" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" autocapitalize="off" required aria-describedby="owner-help">
         </div>
         <div class="field">
           <label for="spender">Spender address</label>
-          <p id="spender-help">The account or contract given permission to spend.</p>
+          <p id="spender-help">The router, protocol, or contract authorized to spend USDC.</p>
           <input id="spender" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" autocapitalize="off" required aria-describedby="spender-help">
+          <div class="preset-bar" role="group" aria-label="Verified Base spender presets">
+            <span class="preset-label">Quick Base spenders:</span>
+            <button type="button" class="preset-chip" data-preset-id="permit2" data-spender-preset="0x000000000022D473030F116dDEE9F6B43aC78BA3">Permit2</button>
+            <button type="button" class="preset-chip" data-preset-id="uniswap-universal" data-spender-preset="0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD">Uniswap Router</button>
+            <button type="button" class="preset-chip" data-preset-id="aerodrome" data-spender-preset="0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43">Aerodrome</button>
+            <button type="button" class="preset-chip" data-preset-id="aave-v3" data-spender-preset="0xA238Dd80C259a72e81d7e4664a9801593F98d1c5">Aave V3</button>
+            <button type="button" class="preset-chip" data-preset-id="1inch-v6" data-spender-preset="0x111111125421cA6dc452d289314280a0f8842A65">1inch v6</button>
+          </div>
         </div>
-        <button id="check" type="submit" disabled>Check allowance <span aria-hidden="true">→</span></button>
-        <p class="hint">Read-only lookup. No wallet connection required.</p>
+        <div class="form-actions">
+          <button id="check" class="primary-submit" type="submit" disabled>Check allowance <span aria-hidden="true">→</span></button>
+          <button id="demo-check" class="secondary-submit" type="button" disabled>Run live demo check</button>
+        </div>
+        <p class="hint">Read-only eth_call via Base Mainnet RPC with automatic PublicNode fallback. No wallet signature required.</p>
         <noscript><p>Enable JavaScript to run the lookup.</p></noscript>
       </form>
       <section class="result" aria-labelledby="result-title">
-        <h2 id="result-title">Allowance</h2>
+        <h2 id="result-title">Allowance &amp; Risk Verdict</h2>
         <div id="result" role="status" aria-live="polite" aria-atomic="true">
           <p id="amount" class="amount">—</p>
           <p id="outcome" class="outcome">Ready to check</p>
-          <p id="message" class="message">Enter the owner and spender addresses to look up their current allowance.</p>
+          <p id="message" class="message">Enter owner &amp; spender addresses — or pick a Base router preset / live demo — to verify live spend authority.</p>
+          <p id="rpc-meta" class="rpc-meta"></p>
         </div>
       </section>
     </section>
-    
-    <section class="suite-card" aria-label="CipherHouse pre-trade security and alpha tools">
-      <div class="suite-copy">
-        <p class="suite-eyebrow">CIPHERHOUSE PRE-TRADE SUITE · CYBER WEEK 40% OFF (CYBER40)</p>
-        <h2>Audit token contracts &amp; funding spreads before you sign</h2>
-        <p>Pair allowance checks with local pre-trade rug/honeypot guards, live perp funding scanners, or a disclosed Binance fee-rebate account.</p>
+
+    <section id="post-audit" class="post-audit" data-risk="idle" aria-labelledby="post-audit-title">
+      <div class="post-audit-head">
+        <div>
+          <span id="risk-pill" class="risk-pill">READY · POST-AUDIT WORKFLOW</span>
+          <h2 id="post-audit-title">Tailored Security &amp; Revoke Action Strip</h2>
+          <p id="risk-summary" class="risk-summary">Run any lookup above (or click "Run live demo check") to generate tailored revoke &amp; x402 TokenGuard commands.</p>
+          <p id="risk-advice" class="risk-advice">Preview below uses Base WETH -&gt; Uniswap Permit2 until you run your own address pair.</p>
+        </div>
+        <div class="post-audit-ctas">
+          <a class="suite-btn suite-btn-primary" href="https://playmaster72.gumroad.com/l/tokenguard-scanner?offer_code=CYBER40" target="_blank" rel="noopener" data-umami-event="gumroad-click">TokenGuard Bot Kit · $17.40 (-40%)&nbsp;↗</a>
+          <a class="suite-btn suite-btn-secondary" href="https://cipherhouse-alerts.pages.dev/" target="_blank" rel="noopener" data-umami-event="alerts-click">Automated Alerts · $9/mo&nbsp;↗</a>
+          <a class="suite-btn suite-btn-ghost" href="https://cipherhouse-hq.github.io/tokenguard-scanner/" target="_blank" rel="noopener">Full Spender Scan&nbsp;↗</a>
+        </div>
       </div>
-      <details class="kit-preview" open data-umami-event="kit-preview">
+      <div class="snippet-box">
+        <div class="snippet-bar">
+          <div class="snippet-tabs" role="tablist" aria-label="Security command format">
+            <button type="button" class="snippet-tab is-active" role="tab" aria-selected="true" data-snippet-tab="x402Curl">x402 API ($0.01/call)</button>
+            <button type="button" class="snippet-tab" role="tab" aria-selected="false" data-snippet-tab="revokeCast">Revoke CLI (cast)</button>
+            <button type="button" class="snippet-tab" role="tab" aria-selected="false" data-snippet-tab="guardPython">Python Guard Excerpt</button>
+          </div>
+          <div class="snippet-copy-wrap">
+            <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+            <button type="button" id="copy-snippet" class="copy-btn">Copy snippet</button>
+          </div>
+        </div>
+        <pre class="snippet-code"><code id="audit-snippet-code"></code></pre>
+      </div>
+    </section>
+
+    <section class="suite-card" aria-label="CipherHouse full 4-portal crypto monetization and pre-trade suite">
+      <div class="suite-copy">
+        <p class="suite-eyebrow">CIPHERHOUSE FULL SUITE · CYBER WEEK 40% OFF (CYBER40)</p>
+        <h2>Automate Base security, funding alerts &amp; x402 agent audits</h2>
+        <p>Combine read-only allowance audits with self-hosted Python bot kits, $9/mo Telegram/Discord alert streams, pay-per-call Base USDC x402 APIs, or disclosed Binance fee rebates.</p>
+      </div>
+      <div class="portal-grid">
+        <article class="portal-item">
+          <span class="portal-tag">SELF-HOSTED BOT KITS · -40%</span>
+          <h3>TokenGuard &amp; Alpha Bot Kits</h3>
+          <p>4-file local Python CLI + Telegram webhook scripts + Base RPC watchlists. One-time instant ZIP download with <code>CYBER40</code>.</p>
+          <div class="portal-links">
+            <a class="suite-btn suite-btn-primary" href="https://playmaster72.gumroad.com/l/tokenguard-scanner?offer_code=CYBER40" target="_blank" rel="noopener" data-umami-event="gumroad-click">TokenGuard · $17.40&nbsp;↗</a>
+            <a class="suite-btn suite-btn-secondary" href="https://playmaster72.gumroad.com/l/crypto-alpha-scanner?offer_code=CYBER40" target="_blank" rel="noopener" data-umami-event="gumroad-click">Alpha Kit · $11.40&nbsp;↗</a>
+          </div>
+        </article>
+        <article class="portal-item">
+          <span class="portal-tag">RECURRING ALERTS · MRR</span>
+          <h3>CipherHouse Alert Pass ($9/mo)</h3>
+          <p>Real-time Hyperliquid funding spikes (&ge;25% APR) and TokenGuard honeypot/allowance risk alerts delivered to Telegram or Discord.</p>
+          <div class="portal-links">
+            <a class="suite-btn suite-btn-secondary" href="https://cipherhouse-alerts.pages.dev/" target="_blank" rel="noopener" data-umami-event="alerts-click">Join Alert Pass · $9/mo&nbsp;↗</a>
+          </div>
+        </article>
+        <article class="portal-item">
+          <span class="portal-tag">AGENT / DEV API · BASE USDC</span>
+          <h3>CipherHouse x402 API ($0.005+)</h3>
+          <p>HTTP 402 pay-per-call TokenGuard &amp; Hyperliquid funding endpoints on Base Mainnet USDC — zero API keys or subscriptions.</p>
+          <div class="portal-links">
+            <a class="suite-btn suite-btn-secondary" href="https://cipherhouse-x402-api.pages.dev/" target="_blank" rel="noopener" data-umami-event="x402-click">Explore x402 API&nbsp;↗</a>
+          </div>
+        </article>
+        <article class="portal-item">
+          <span class="portal-tag">TRADING &amp; SPONSORSHIPS</span>
+          <h3>Binance Rebate &amp; Direct Sponsors</h3>
+          <p>Lower perp/spot trading fees via our disclosed Binance referral, or book a native CipherHouse tool sponsorship ($49/wk, Base USDC).</p>
+          <div class="portal-links">
+            <a class="suite-btn suite-btn-ghost" href="https://www.binance.com/register?ref=VV7NYW90" target="_blank" rel="noopener sponsored" data-umami-event="binance-click">Binance Rebate (Affiliate)&nbsp;↗</a>
+            <a class="suite-btn suite-btn-ghost" href="https://cipherhouse-sponsors.pages.dev/" target="_blank" rel="noopener" data-umami-event="sponsor-click">Sponsor ($49/wk)&nbsp;↗</a>
+          </div>
+        </article>
+      </div>
+      <details class="kit-preview" data-umami-event="kit-preview">
         <summary>Peek inside the Bot Guard Kits (4-file ZIP · instant download)</summary>
         <div class="kit-preview-body">
           <div class="kit-manifest">Includes: <code>tokenguard_cli.py</code> · <code>telegram_alert_bot.py</code> · <code>base_rpc_watchlist.json</code> · <code>20-point Pre-Trade Checklist PDF</code></div>
@@ -79,11 +164,8 @@ if allowance_uint256 &gt;= UNLIMITED_THRESHOLD and spender not in VERIFIED_ROUTE
 python scanner_pro.py --min-spread 18 --chains base,arbitrum --webhook $TG_URL</code></pre>
         </div>
       </details>
-      <div class="suite-actions">
-        <a class="suite-btn suite-btn-primary" href="https://playmaster72.gumroad.com/l/tokenguard-scanner?offer_code=CYBER40" target="_blank" rel="noopener" data-umami-event="gumroad-click">TokenGuard Kit · $17.40 (-40%) ↗</a>
-        <a class="suite-btn suite-btn-secondary" href="https://playmaster72.gumroad.com/l/crypto-alpha-scanner?offer_code=CYBER40" target="_blank" rel="noopener" data-umami-event="gumroad-click">Alpha Bot Kit · $11.40 (-40%) ↗</a>
-        <a class="suite-btn suite-btn-ghost" href="https://www.binance.com/register?ref=VV7NYW90" target="_blank" rel="noopener sponsored" data-umami-event="binance-click">Binance Fee Rebate (Affiliate) ↗</a>
-        <a class="suite-btn suite-btn-ghost" href="https://twitter.com/intent/tweet?text=Check%20which%20spenders%20still%20hold%20Circle%20USDC%20allowance%20on%20Base%20Mainnet%20(zero%20wallet%20connect)%20via%20%40cipher__house&url=https%3A%2F%2Fcipherhouse-hq.github.io%2Fbase-usdc-allowance-check%2F" target="_blank" rel="noopener" data-umami-event="share-x">Share on X ↗</a>
+      <div class="suite-footer-row">
+        <a class="suite-btn suite-btn-ghost" href="https://twitter.com/intent/tweet?text=Check%20which%20spenders%20still%20hold%20Circle%20USDC%20allowance%20on%20Base%20Mainnet%20(zero%20wallet%20connect)%20via%20%40cipher__house&url=https%3A%2F%2Fcipherhouse-hq.github.io%2Fbase-usdc-allowance-check%2F" target="_blank" rel="noopener" data-umami-event="share-x">Share on X&nbsp;↗</a>
       </div>
     </section>
 
@@ -92,7 +174,7 @@ python scanner_pro.py --min-spread 18 --chains base,arbitrum --webhook $TG_URL</
         <summary>Contract and data source</summary>
         <p>Circle USDC on Base Mainnet</p>
         <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>
-        <p>When you check an allowance, your browser sends both addresses and ordinary connection metadata to Base’s public RPC at <code>https://mainnet.base.org</code>. This page uses cookieless Umami page analytics. Entered addresses are excluded from analytics and are not stored by this page.</p>
+        <p>When you check an allowance, your browser sends both addresses and ordinary connection metadata to Base’s public RPC at <code>https://mainnet.base.org</code> (with automatic failover to <code>https://base-rpc.publicnode.com</code> on HTTP 429 or outage). This page uses cookieless Umami page analytics. Entered addresses are excluded from analytics and are not stored by this page.</p>
         <p>Results reflect the RPC’s latest block and can change. An allowance is distinct from the owner’s balance and does not guarantee a transfer will succeed.</p>
       </details>
       <details>
@@ -103,6 +185,6 @@ python scanner_pro.py --min-spread 18 --chains base,arbitrum --webhook $TG_URL</
       </details>
     </div>
   </main>
-  <footer class="wrap"><p>CipherHouse · <a href="https://x.com/cipher__house">@cipher__house</a> · <a href="https://github.com/cipherhouse-hq/base-usdc-allowance-check/issues/new" target="_blank" rel="noopener" data-umami-event="feedback-click">Feedback</a> · <a href="mailto:admin@ratingplay.cc?subject=Feedback-Base%20USDC%20Allowance%20Check" target="_blank" rel="noopener" data-umami-event="feedback-click">Email feedback</a></p></footer>
+  <footer class="wrap"><p>CipherHouse · <a href="https://x.com/cipher__house">@cipher__house</a> · <a href="https://cipherhouse-sponsors.pages.dev/" target="_blank" rel="noopener" data-umami-event="sponsor-click">Sponsors</a> · <a href="https://github.com/cipherhouse-hq/base-usdc-allowance-check/issues/new" target="_blank" rel="noopener" data-umami-event="feedback-click">Feedback</a> · <a href="mailto:admin@ratingplay.cc?subject=Feedback-Base%20USDC%20Allowance%20Check" target="_blank" rel="noopener" data-umami-event="feedback-click">Email feedback</a></p></footer>
 </body>
 </html>
