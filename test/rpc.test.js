@@ -215,8 +215,8 @@ test('HTML & CSS enforce CipherHouse 4-portal funnel, CSP multi-RPC, contrast, a
 
   assert.match(html, /data-website-id="602910a4-1961-442e-9165-1c764be4c25b"/);
   assert.match(html, /connect-src https:\/\/mainnet\.base\.org https:\/\/base-rpc\.publicnode\.com https:\/\/analytics\.ratingplay\.cc/);
-  assert.match(html, /playmaster72\.gumroad\.com\/l\/tokenguard-scanner\?offer_code=CYBER40/);
-  assert.match(html, /playmaster72\.gumroad\.com\/l\/crypto-alpha-scanner\?offer_code=CYBER40/);
+  assert.match(html, /tokenguard-scanner\/#recipient/);
+  assert.match(html, /crypto-alpha-scanner\/#pro-kit/); assert.doesNotMatch(html, /gumroad\.com/);
   assert.match(html, /https:\/\/cipherhouse-alerts\.pages\.dev\//);
   assert.match(html, /https:\/\/cipherhouse-x402-api\.pages\.dev\//);
   assert.match(html, /https:\/\/cipherhouse-sponsors\.pages\.dev\//);
