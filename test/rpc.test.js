@@ -220,7 +220,7 @@ test('HTML & CSS enforce CipherHouse 4-portal funnel, CSP multi-RPC, contrast, a
   assert.match(html, /https:\/\/cipherhouse-alerts\.pages\.dev\//);
   assert.match(html, /https:\/\/cipherhouse-x402-api\.pages\.dev\//);
   assert.match(html, /https:\/\/cipherhouse-sponsors\.pages\.dev\//);
-  assert.match(html, /https:\/\/www\.binance\.com\/register\?ref=VV7NYW90/);
+  assert.doesNotMatch(html, /VV7NYW90|binance-click/);
   assert.doesNotMatch(html, /quietstack|alborotv|alborotar/i);
   assert.match(css, /\.suite-btn-primary\s*\{[^}]*color:\s*#ffffff/i);
 });
